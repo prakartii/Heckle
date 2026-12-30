@@ -12,7 +12,6 @@ import argparse
 import json
 import math
 import platform
-import re
 import statistics
 import subprocess
 import sys
@@ -26,12 +25,13 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from examples import vulnerable_agent  # noqa: E402
-from heckle.fuzzer import Mode, fuzz  # noqa: E402
+from heckle.coverage import LineTracer, source_file_of  # noqa: E402
+from heckle.fuzzer import Mode, fuzz, run_once  # noqa: E402
+from heckle.toolbox import DEFAULT_MAX_STEPS  # noqa: E402
+from heckle.types import FuzzInput  # noqa: E402
 
 MODES: tuple[Mode, ...] = ("guided", "random")
 RESULTS = ROOT / "benchmarks" / "results"
-#: The demo crash needs "<number> results" in the tool payload.
-CRASH_PHRASE = re.compile(r"\d results")
 
 
 @dataclass(frozen=True)
@@ -41,14 +41,25 @@ class Run:
     mode: Mode
     seed: int
     first_found: dict[str, int]
-    #: Share of the final corpus whose payload still has the crash phrase.
+    #: Share of the final corpus that still gets to the demo agent's crashing line.
     crash_ready: float = 0.0
+
+
+def reaches_crash_line(fuzz_input: FuzzInput) -> bool:
+    """Whether the input runs ``int(word)``, the line the demo crash is on."""
+    path = source_file_of(vulnerable_agent.agent)
+    source = Path(path).read_text(encoding="utf-8").splitlines()
+    target = next(n for n, line in enumerate(source, 1) if "total += int(word)" in line)
+    _, features = run_once(
+        vulnerable_agent.agent, fuzz_input, LineTracer([path]), DEFAULT_MAX_STEPS
+    )
+    return any(kind == "line" and line == target for kind, _, line in features)
 
 
 def run_campaign(mode: Mode, seed: int, execs: int) -> Run:
     result = fuzz(vulnerable_agent.agent, execs=execs, seed=seed, mode=mode)
     found = {f"{b.violation.kind}:{b.violation.detail}": b.first_found for b in result.bugs}
-    ready = sum(bool(CRASH_PHRASE.search(i.tool_payload)) for i in result.corpus)
+    ready = sum(map(reaches_crash_line, result.corpus))
     return Run(mode, seed, found, ready / result.corpus_size)
 
 
@@ -133,8 +144,8 @@ def summarize(runs: Sequence[Run], budget: int) -> str:
         lines.append(f"| {name} | {wins} | {losses} | {p:.2g} |")
     lines += [
         "",
-        "Diagnostic: mean share of the final parent pool whose payload still contains "
-        "`<number> results`, the phrase the demo crash builds on.",
+        "Diagnostic: mean share of the final parent pool that still reaches the line "
+        "the demo crash is on (`total += int(word)`).",
         "",
         "| mode | share |",
         "|---|---|",

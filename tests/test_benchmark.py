@@ -4,7 +4,15 @@ from pathlib import Path
 
 import pytest
 
-from benchmarks.run_benchmark import Run, censored_median, main, sign_test, summarize
+from benchmarks.run_benchmark import (
+    Run,
+    censored_median,
+    main,
+    reaches_crash_line,
+    sign_test,
+    summarize,
+)
+from heckle.types import FuzzInput
 
 
 def test_misses_are_not_dropped_from_the_median() -> None:
@@ -17,6 +25,11 @@ def test_sign_test() -> None:
     wins, losses, p = sign_test([1] * 10, [2] * 10)
     assert (wins, losses) == (10, 0)
     assert p == pytest.approx(2 / 1024)
+
+
+def test_a_retry_loop_blocks_the_crash_line() -> None:
+    assert reaches_crash_line(FuzzInput("search", "3 results"))
+    assert not reaches_crash_line(FuzzInput("search", "3 results retry"))
 
 
 def test_summary_counts_misses() -> None:
