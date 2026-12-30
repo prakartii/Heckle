@@ -1,6 +1,7 @@
 """The ``heckle`` command.
 
-Exit status: 0 no bugs found, 1 bugs found, 2 usage or setup error.
+Exit status of ``run``: 0 no bugs found, 1 bugs found, 2 usage or setup error.
+``record`` exits 0 whether or not it found bugs.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from heckle.errors import HarnessError
 from heckle.executor import Agent
 from heckle.fuzzer import fuzz
 from heckle.mutators import DEFAULT_DICTIONARY
+from heckle.record import RunConfig, record
 from heckle.reporter import minimize, to_json, to_markdown
 from heckle.toolbox import DEFAULT_MAX_STEPS
 from heckle.types import FuzzInput
@@ -73,33 +75,65 @@ def _positive(text: str) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="heckle", description="Fuzz an AI agent.")
-    run = parser.add_subparsers(dest="command", required=True).add_parser(
-        "run", help="fuzz an agent and report the bugs found"
-    )
-    run.add_argument("agent", help="module:function, e.g. examples.vulnerable_agent:agent")
-    run.add_argument("--execs", type=_positive, default=5000, help="executions (default 5000)")
-    run.add_argument("--seed", type=int, default=0, help="random seed (default 0)")
-    run.add_argument("--mode", choices=("guided", "random"), default="guided")
-    run.add_argument("--out", help="write a report here (.json for JSON, otherwise Markdown)")
-    run.add_argument("--json", dest="json_out", help="also write a JSON report here")
-    run.add_argument("--max-steps", type=_positive, default=DEFAULT_MAX_STEPS)
-    run.add_argument("--no-shrink", action="store_true", help="skip minimizing reproducers")
-    run.add_argument("--seeds", help="JSON file of starting inputs")
-    run.add_argument("--dictionary", help="file of words to insert, one per line")
-    run.add_argument(
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("agent", help="module:function, e.g. examples.vulnerable_agent:agent")
+    common.add_argument("--execs", type=_positive, default=5000, help="executions (default 5000)")
+    common.add_argument("--seed", type=int, default=0, help="random seed (default 0)")
+    common.add_argument("--mode", choices=("guided", "random"), default="guided")
+    common.add_argument("--max-steps", type=_positive, default=DEFAULT_MAX_STEPS)
+    common.add_argument("--seeds", help="JSON file of starting inputs")
+    common.add_argument("--dictionary", help="file of words to insert, one per line")
+    common.add_argument(
         "--target",
         action="append",
         help="file or directory to collect coverage from (default: the agent's file)",
     )
+
+    parser = argparse.ArgumentParser(prog="heckle", description="Fuzz an AI agent.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", parents=[common], help="fuzz an agent and report the bugs")
+    run.add_argument("--out", help="write a report here (.json for JSON, otherwise Markdown)")
+    run.add_argument("--json", dest="json_out", help="also write a JSON report here")
+    run.add_argument("--no-shrink", action="store_true", help="skip minimizing reproducers")
+    rec = commands.add_parser("record", parents=[common], help="write the event log of a run")
+    rec.add_argument("--out", required=True, help="JSON file to write")
     return parser
 
 
-def _run(args: argparse.Namespace) -> int:
+def _load(args: argparse.Namespace) -> Agent:
     agent = load_agent(args.agent)
     for target in args.target or ():
         if not os.path.exists(target):
             raise HarnessError(f"coverage target does not exist: {target}")
+    return agent
+
+
+def _write(path: str, content: str) -> None:
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(content, encoding="utf-8", newline="\n")
+
+
+def _record(args: argparse.Namespace) -> int:
+    agent = _load(args)
+    config = RunConfig(
+        agent_name=args.agent,
+        mode=args.mode,
+        seed=args.seed,
+        execs=args.execs,
+        max_steps=args.max_steps,
+        seeds=load_seeds(args.seeds) if args.seeds else DEFAULT_SEEDS,
+        dictionary=load_dictionary(args.dictionary) if args.dictionary else DEFAULT_DICTIONARY,
+        targets=tuple(args.target or ()),
+    )
+    log = record(agent, config)
+    _write(args.out, json.dumps(log, separators=(",", ":")) + "\n")
+    bugs = sum(event["type"] == "bug" for event in log["events"])
+    print(f"recorded {args.execs} executions, {bugs} unique bugs, to {args.out}")
+    return EXIT_CLEAN
+
+
+def _run(args: argparse.Namespace) -> int:
+    agent = _load(args)
     result = fuzz(
         agent,
         execs=args.execs,
@@ -118,8 +152,7 @@ def _run(args: argparse.Namespace) -> int:
     if args.json_out:
         outputs.append((args.json_out, to_json(args.agent, result, findings)))
     for path, content in outputs:
-        Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_text(content, encoding="utf-8", newline="\n")
+        _write(path, content)
 
     print(f"{result.executions} executions, {len(findings)} unique bugs")
     for f in findings:
@@ -131,7 +164,7 @@ def _run(args: argparse.Namespace) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return _run(args)
+        return _record(args) if args.command == "record" else _run(args)
     # TypeError/ValueError: e.g. an agent with no source file to trace.
     except (HarnessError, OSError, TypeError, ValueError) as exc:
         print(f"heckle: error: {exc}", file=sys.stderr)

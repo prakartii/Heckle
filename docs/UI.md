@@ -29,11 +29,12 @@ never local paths.
 
 | event `type` | fields | when |
 |---|---|---|
+| `example` | `input`, `trace`, `lines` | first: one per seed input |
 | `coverage` | `i`, `lines: [[source, line]]`, `edges: [[from, to]]`, `total` | execution `i` reached something new |
 | `corpus` | `i`, `input`, `size` | guided mode kept execution `i` |
 | `bug` | `i`, `id`, `kind`, `detail`, `message`, `input`, `trace` | first time a signature appears |
 | `progress` | `i`, `coverage`, `corpus`, `bugs` | every 250 executions |
-| `shrink` | `id`, `steps: [{field, unit, text}]`, `reproducer`, `trace` | after fuzzing, one per bug |
+| `shrink` | `id`, `steps: [{field, unit, text}]`, `reproducer`, `trace`, `lines` | after fuzzing, one per bug |
 | `done` | `executions`, `coverage`, `corpus`, `hits: {id: n}` | last |
 
 `input` is `{user_text, tool_payload}`. `trace` is
@@ -41,7 +42,9 @@ never local paths.
 A shrink `step` is one accepted reduction: the full text of `field` afterwards.
 The UI derives what was struck out by comparing it with the previous text.
 
-Recorded files contain no timestamps or durations, so the same configuration and
+`scripts/build_demo_data.py` writes the three recorded runs (seed 1, 5000
+executions) and `web/public/data/benchmark.json`; a test checks that they match
+what the code produces. Recorded files contain no timestamps or durations, so the same configuration and
 Python version give the same file.
 
 ## Live server
