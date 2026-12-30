@@ -37,7 +37,7 @@ ignore = ["RUF001", "RUF003"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src", "tests", "examples"]
+files = ["src", "tests", "examples", "benchmarks"]
 mypy_path = "src"
 
 [project.scripts]
