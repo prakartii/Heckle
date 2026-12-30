@@ -113,3 +113,12 @@ tests use a scripted transport, so they need no model.
 `benchmarks/results/`. A test keeps the README's tables equal to the results file.
 Results depend on the Python version in principle, since line events feed
 coverage; the committed ones record the version used.
+
+## Recording and serving
+
+`record.py` turns one run into an event list by observing the fuzzer and the
+shrinker through optional callbacks; neither changes behavior when observed.
+`server.py` streams the same events over SSE. It is standard library only,
+listens on 127.0.0.1, runs only agents named at start-up, rejects non-local
+`Host` and `Origin` headers, and allows two runs at a time. The event schema is
+in [UI.md](UI.md).

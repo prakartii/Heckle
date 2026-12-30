@@ -12,6 +12,7 @@ import json
 import os
 import sys
 from collections.abc import Sequence
+from contextlib import suppress
 from pathlib import Path
 
 from heckle.corpus import DEFAULT_SEEDS
@@ -21,6 +22,7 @@ from heckle.fuzzer import fuzz
 from heckle.mutators import DEFAULT_DICTIONARY
 from heckle.record import RunConfig, record
 from heckle.reporter import minimize, to_json, to_markdown
+from heckle.server import HOST, HeckleServer
 from heckle.toolbox import DEFAULT_MAX_STEPS
 from heckle.types import FuzzInput
 
@@ -97,6 +99,16 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--no-shrink", action="store_true", help="skip minimizing reproducers")
     rec = commands.add_parser("record", parents=[common], help="write the event log of a run")
     rec.add_argument("--out", required=True, help="JSON file to write")
+    serve = commands.add_parser("serve", help="run the UI with live fuzzing, on 127.0.0.1")
+    serve.add_argument("--port", type=int, default=8765)
+    serve.add_argument(
+        "--agent",
+        action="append",
+        dest="agents",
+        default=[],
+        help="also allow this module:function (repeatable)",
+    )
+    serve.add_argument("--web-dir", default="web/dist", help="built UI to serve")
     return parser
 
 
@@ -161,10 +173,37 @@ def _run(args: argparse.Namespace) -> int:
     return EXIT_BUGS if findings else EXIT_CLEAN
 
 
+DEMO_AGENTS = ("examples.vulnerable_agent:agent", "examples.fixed_agent:agent")
+
+
+def build_server(args: argparse.Namespace) -> HeckleServer:
+    agents = {}
+    for spec in DEMO_AGENTS:
+        # The demo agents live in the repository, so they may be absent.
+        with suppress(HarnessError):
+            agents[spec] = load_agent(spec)
+    for spec in args.agents:
+        agents[spec] = load_agent(spec)
+    if not agents:
+        raise HarnessError("no agents to serve; name one with --agent module:function")
+    web_dir = Path(args.web_dir)
+    return HeckleServer(args.port, agents, web_dir if web_dir.is_dir() else None)
+
+
+def _serve(args: argparse.Namespace) -> int:
+    with build_server(args) as server:
+        print(f"heckle: listening on http://{HOST}:{server.server_port}", flush=True)
+        if not Path(args.web_dir).is_dir():
+            print(f"heckle: {args.web_dir} not found, serving the API only", flush=True)
+        with suppress(KeyboardInterrupt):
+            server.serve_forever()
+    return EXIT_CLEAN
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        return _record(args) if args.command == "record" else _run(args)
+        return {"run": _run, "record": _record, "serve": _serve}[args.command](args)
     # TypeError/ValueError: e.g. an agent with no source file to trace.
     except (HarnessError, OSError, TypeError, ValueError) as exc:
         print(f"heckle: error: {exc}", file=sys.stderr)

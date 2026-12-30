@@ -16,8 +16,9 @@ src/heckle/server.py  `heckle serve` (standard library only)
 
 ## Data contract (schema 1)
 
-A recorded run is one JSON object. A live stream sends the same `meta` object and
-the same events, one per Server-Sent Event message, so the UI has one reducer.
+A recorded run is one JSON object. A live stream sends the same data, one object
+per Server-Sent Event message: first `{"type": "meta", "meta": Meta}`, then the
+same events, or `{"type": "error", "message"}`. The UI has one reducer.
 
 ```
 { "meta": Meta, "events": Event[] }
