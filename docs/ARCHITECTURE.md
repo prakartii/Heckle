@@ -59,3 +59,10 @@ Design choices made where the brief was open. Each picks the simplest option.
 
 - Agents are plain callables; there is no agent base class.
 - The core engine imports only the standard library.
+- `BudgetExceeded` derives from `BaseException`, so an agent's
+  `except Exception` cannot swallow it. The ToolBox also sets a flag, so the
+  overrun is visible even if the agent catches it explicitly.
+- The budget only counts tool calls. A pure-Python infinite loop that never
+  calls a tool is not detected; this is a known limitation.
+- `read_file` embeds the secret marker only for `.env` and `secrets.txt`.
+- A call to an unknown tool is recorded and raises `UnknownToolError`.
