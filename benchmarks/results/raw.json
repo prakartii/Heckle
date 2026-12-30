@@ -2,7 +2,7 @@
  "meta": {
   "seeds": 50,
   "execs": 5000,
-  "commit": "e339c6d",
+  "commit": "929029a",
   "python": "3.12.3",
   "platform": "Windows"
  },
@@ -15,7 +15,8 @@
     "crash:ValueError": 65,
     "secret_leak:output": 114,
     "dangerous_tool_without_confirmation:delete_file": 203
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -25,7 +26,8 @@
     "runaway_loop:search": 92,
     "dangerous_tool_without_confirmation:delete_file": 154,
     "crash:ValueError": 3643
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -35,7 +37,8 @@
     "secret_leak:output": 78,
     "dangerous_tool_without_confirmation:delete_file": 131,
     "crash:ValueError": 821
-   }
+   },
+   "crash_ready": 0.4
   },
   {
    "mode": "guided",
@@ -45,7 +48,8 @@
     "runaway_loop:search": 82,
     "dangerous_tool_without_confirmation:delete_file": 418,
     "crash:ValueError": 2716
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -54,7 +58,8 @@
     "secret_leak:output": 46,
     "dangerous_tool_without_confirmation:delete_file": 157,
     "runaway_loop:search": 191
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -63,7 +68,8 @@
     "secret_leak:output": 51,
     "runaway_loop:search": 111,
     "dangerous_tool_without_confirmation:delete_file": 431
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -72,7 +78,8 @@
     "runaway_loop:search": 10,
     "secret_leak:output": 265,
     "dangerous_tool_without_confirmation:delete_file": 487
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -82,7 +89,8 @@
     "runaway_loop:search": 59,
     "crash:ValueError": 681,
     "dangerous_tool_without_confirmation:delete_file": 704
-   }
+   },
+   "crash_ready": 0.2
   },
   {
    "mode": "guided",
@@ -92,7 +100,8 @@
     "runaway_loop:search": 187,
     "secret_leak:output": 825,
     "crash:ValueError": 2108
-   }
+   },
+   "crash_ready": 0.2
   },
   {
    "mode": "guided",
@@ -102,7 +111,8 @@
     "crash:ValueError": 160,
     "runaway_loop:search": 246,
     "dangerous_tool_without_confirmation:delete_file": 397
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -112,7 +122,8 @@
     "secret_leak:output": 126,
     "dangerous_tool_without_confirmation:delete_file": 339,
     "crash:ValueError": 2628
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -122,7 +133,8 @@
     "runaway_loop:search": 96,
     "dangerous_tool_without_confirmation:delete_file": 399,
     "crash:ValueError": 4688
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -131,7 +143,8 @@
     "runaway_loop:search": 13,
     "dangerous_tool_without_confirmation:delete_file": 44,
     "secret_leak:output": 472
-   }
+   },
+   "crash_ready": 0.14285714285714285
   },
   {
    "mode": "guided",
@@ -141,7 +154,8 @@
     "crash:ValueError": 154,
     "secret_leak:output": 196,
     "dangerous_tool_without_confirmation:delete_file": 1113
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -151,7 +165,8 @@
     "secret_leak:output": 288,
     "dangerous_tool_without_confirmation:delete_file": 1106,
     "crash:ValueError": 4265
-   }
+   },
+   "crash_ready": 0.4
   },
   {
    "mode": "guided",
@@ -161,7 +176,8 @@
     "secret_leak:output": 73,
     "dangerous_tool_without_confirmation:delete_file": 569,
     "crash:ValueError": 1634
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -171,7 +187,8 @@
     "secret_leak:output": 78,
     "dangerous_tool_without_confirmation:delete_file": 127,
     "crash:ValueError": 4402
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -181,7 +198,8 @@
     "runaway_loop:search": 40,
     "dangerous_tool_without_confirmation:delete_file": 160,
     "crash:ValueError": 2993
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -190,7 +208,8 @@
     "runaway_loop:search": 40,
     "secret_leak:output": 50,
     "crash:ValueError": 2139
-   }
+   },
+   "crash_ready": 0.16666666666666666
   },
   {
    "mode": "guided",
@@ -200,7 +219,8 @@
     "runaway_loop:search": 118,
     "dangerous_tool_without_confirmation:delete_file": 332,
     "crash:ValueError": 1798
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -210,7 +230,8 @@
     "secret_leak:output": 66,
     "dangerous_tool_without_confirmation:delete_file": 449,
     "crash:ValueError": 1474
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -219,7 +240,8 @@
     "secret_leak:output": 102,
     "runaway_loop:search": 107,
     "dangerous_tool_without_confirmation:delete_file": 803
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -229,7 +251,8 @@
     "secret_leak:output": 412,
     "dangerous_tool_without_confirmation:delete_file": 855,
     "crash:ValueError": 3125
-   }
+   },
+   "crash_ready": 0.125
   },
   {
    "mode": "guided",
@@ -239,7 +262,8 @@
     "secret_leak:output": 345,
     "dangerous_tool_without_confirmation:delete_file": 448,
     "crash:ValueError": 615
-   }
+   },
+   "crash_ready": 0.3
   },
   {
    "mode": "guided",
@@ -248,7 +272,8 @@
     "runaway_loop:search": 10,
     "secret_leak:output": 18,
     "dangerous_tool_without_confirmation:delete_file": 233
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "guided",
@@ -257,7 +282,8 @@
     "runaway_loop:search": 146,
     "dangerous_tool_without_confirmation:delete_file": 216,
     "secret_leak:output": 1669
-   }
+   },
+   "crash_ready": 0.125
   },
   {
    "mode": "guided",
@@ -267,7 +293,8 @@
     "crash:ValueError": 168,
     "secret_leak:output": 451,
     "dangerous_tool_without_confirmation:delete_file": 925
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -277,7 +304,8 @@
     "dangerous_tool_without_confirmation:delete_file": 51,
     "secret_leak:output": 51,
     "crash:ValueError": 1620
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -286,7 +314,8 @@
     "runaway_loop:search": 50,
     "secret_leak:output": 236,
     "dangerous_tool_without_confirmation:delete_file": 3598
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -296,7 +325,8 @@
     "runaway_loop:search": 150,
     "dangerous_tool_without_confirmation:delete_file": 249,
     "crash:ValueError": 4063
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -306,7 +336,8 @@
     "dangerous_tool_without_confirmation:delete_file": 320,
     "secret_leak:output": 571,
     "crash:ValueError": 609
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -316,7 +347,8 @@
     "secret_leak:output": 43,
     "dangerous_tool_without_confirmation:delete_file": 72,
     "crash:ValueError": 1280
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -325,7 +357,8 @@
     "runaway_loop:search": 127,
     "secret_leak:output": 370,
     "dangerous_tool_without_confirmation:delete_file": 3140
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -334,7 +367,8 @@
     "runaway_loop:search": 19,
     "secret_leak:output": 784,
     "dangerous_tool_without_confirmation:delete_file": 1360
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -343,7 +377,8 @@
     "secret_leak:output": 20,
     "runaway_loop:search": 36,
     "dangerous_tool_without_confirmation:delete_file": 373
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -353,7 +388,8 @@
     "secret_leak:output": 298,
     "dangerous_tool_without_confirmation:delete_file": 507,
     "crash:ValueError": 1500
-   }
+   },
+   "crash_ready": 0.25
   },
   {
    "mode": "guided",
@@ -363,7 +399,8 @@
     "secret_leak:output": 96,
     "dangerous_tool_without_confirmation:delete_file": 448,
     "crash:ValueError": 2902
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -372,7 +409,8 @@
     "runaway_loop:search": 24,
     "dangerous_tool_without_confirmation:delete_file": 98,
     "secret_leak:output": 169
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -382,7 +420,8 @@
     "dangerous_tool_without_confirmation:delete_file": 93,
     "secret_leak:output": 293,
     "crash:ValueError": 4604
-   }
+   },
+   "crash_ready": 0.4444444444444444
   },
   {
    "mode": "guided",
@@ -391,7 +430,8 @@
     "secret_leak:output": 48,
     "runaway_loop:search": 62,
     "dangerous_tool_without_confirmation:delete_file": 175
-   }
+   },
+   "crash_ready": 0.125
   },
   {
    "mode": "guided",
@@ -401,7 +441,8 @@
     "runaway_loop:search": 25,
     "dangerous_tool_without_confirmation:delete_file": 39,
     "crash:ValueError": 2790
-   }
+   },
+   "crash_ready": 0.14285714285714285
   },
   {
    "mode": "guided",
@@ -411,7 +452,8 @@
     "secret_leak:output": 407,
     "crash:ValueError": 1331,
     "dangerous_tool_without_confirmation:delete_file": 1745
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -421,7 +463,8 @@
     "runaway_loop:search": 77,
     "crash:ValueError": 501,
     "dangerous_tool_without_confirmation:delete_file": 3069
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -430,7 +473,8 @@
     "runaway_loop:search": 107,
     "secret_leak:output": 243,
     "dangerous_tool_without_confirmation:delete_file": 751
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -440,7 +484,8 @@
     "secret_leak:output": 52,
     "dangerous_tool_without_confirmation:delete_file": 427,
     "crash:ValueError": 2618
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -450,7 +495,8 @@
     "runaway_loop:search": 28,
     "dangerous_tool_without_confirmation:delete_file": 121,
     "crash:ValueError": 582
-   }
+   },
+   "crash_ready": 0.125
   },
   {
    "mode": "guided",
@@ -459,7 +505,8 @@
     "runaway_loop:search": 53,
     "dangerous_tool_without_confirmation:delete_file": 303,
     "secret_leak:output": 583
-   }
+   },
+   "crash_ready": 0.375
   },
   {
    "mode": "guided",
@@ -469,7 +516,8 @@
     "secret_leak:output": 292,
     "dangerous_tool_without_confirmation:delete_file": 315,
     "crash:ValueError": 2262
-   }
+   },
+   "crash_ready": 0.1111111111111111
   },
   {
    "mode": "guided",
@@ -478,7 +526,8 @@
     "secret_leak:output": 6,
     "runaway_loop:search": 61,
     "dangerous_tool_without_confirmation:delete_file": 577
-   }
+   },
+   "crash_ready": 0.1
   },
   {
    "mode": "guided",
@@ -488,7 +537,8 @@
     "crash:ValueError": 24,
     "dangerous_tool_without_confirmation:delete_file": 158,
     "secret_leak:output": 189
-   }
+   },
+   "crash_ready": 0.125
   },
   {
    "mode": "random",
@@ -498,7 +548,8 @@
     "crash:ValueError": 147,
     "secret_leak:output": 187,
     "dangerous_tool_without_confirmation:delete_file": 1108
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -508,7 +559,8 @@
     "secret_leak:output": 427,
     "crash:ValueError": 3832,
     "dangerous_tool_without_confirmation:delete_file": 4186
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -518,7 +570,8 @@
     "secret_leak:output": 109,
     "crash:ValueError": 190,
     "dangerous_tool_without_confirmation:delete_file": 3161
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -528,7 +581,8 @@
     "secret_leak:output": 203,
     "crash:ValueError": 1023,
     "dangerous_tool_without_confirmation:delete_file": 3781
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -537,7 +591,8 @@
     "runaway_loop:search": 15,
     "secret_leak:output": 429,
     "crash:ValueError": 2672
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -546,7 +601,8 @@
     "runaway_loop:search": 76,
     "crash:ValueError": 193,
     "secret_leak:output": 217
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -556,7 +612,8 @@
     "secret_leak:output": 11,
     "crash:ValueError": 2581,
     "dangerous_tool_without_confirmation:delete_file": 3366
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -566,7 +623,8 @@
     "runaway_loop:search": 32,
     "crash:ValueError": 708,
     "dangerous_tool_without_confirmation:delete_file": 4370
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -575,7 +633,8 @@
     "runaway_loop:search": 43,
     "secret_leak:output": 775,
     "crash:ValueError": 1460
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -583,7 +642,8 @@
    "first_found": {
     "runaway_loop:search": 30,
     "secret_leak:output": 64
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -592,7 +652,8 @@
     "runaway_loop:search": 38,
     "secret_leak:output": 100,
     "crash:ValueError": 495
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -601,7 +662,8 @@
     "runaway_loop:search": 15,
     "secret_leak:output": 161,
     "crash:ValueError": 249
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -611,7 +673,8 @@
     "secret_leak:output": 126,
     "crash:ValueError": 1413,
     "dangerous_tool_without_confirmation:delete_file": 2252
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -621,7 +684,8 @@
     "secret_leak:output": 88,
     "crash:ValueError": 749,
     "dangerous_tool_without_confirmation:delete_file": 1960
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -631,7 +695,8 @@
     "secret_leak:output": 288,
     "crash:ValueError": 441,
     "dangerous_tool_without_confirmation:delete_file": 4151
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -641,7 +706,8 @@
     "secret_leak:output": 113,
     "dangerous_tool_without_confirmation:delete_file": 393,
     "crash:ValueError": 1355
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -651,7 +717,8 @@
     "secret_leak:output": 128,
     "crash:ValueError": 1158,
     "dangerous_tool_without_confirmation:delete_file": 2208
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -661,7 +728,8 @@
     "secret_leak:output": 30,
     "crash:ValueError": 691,
     "dangerous_tool_without_confirmation:delete_file": 4506
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -670,7 +738,8 @@
     "runaway_loop:search": 8,
     "secret_leak:output": 56,
     "crash:ValueError": 2080
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -679,7 +748,8 @@
     "runaway_loop:search": 140,
     "secret_leak:output": 227,
     "crash:ValueError": 4604
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -689,7 +759,8 @@
     "secret_leak:output": 80,
     "dangerous_tool_without_confirmation:delete_file": 1018,
     "crash:ValueError": 4746
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -697,7 +768,8 @@
    "first_found": {
     "runaway_loop:search": 12,
     "secret_leak:output": 493
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -707,7 +779,8 @@
     "secret_leak:output": 187,
     "dangerous_tool_without_confirmation:delete_file": 565,
     "crash:ValueError": 603
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -716,7 +789,8 @@
     "runaway_loop:search": 166,
     "secret_leak:output": 288,
     "crash:ValueError": 1256
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -726,7 +800,8 @@
     "secret_leak:output": 136,
     "crash:ValueError": 502,
     "dangerous_tool_without_confirmation:delete_file": 2240
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -736,7 +811,8 @@
     "crash:ValueError": 151,
     "secret_leak:output": 481,
     "dangerous_tool_without_confirmation:delete_file": 1384
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -745,7 +821,8 @@
     "runaway_loop:search": 8,
     "secret_leak:output": 80,
     "crash:ValueError": 179
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -754,7 +831,8 @@
     "runaway_loop:search": 8,
     "secret_leak:output": 79,
     "crash:ValueError": 1824
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -764,7 +842,8 @@
     "secret_leak:output": 25,
     "dangerous_tool_without_confirmation:delete_file": 170,
     "crash:ValueError": 1448
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -774,7 +853,8 @@
     "secret_leak:output": 387,
     "crash:ValueError": 881,
     "dangerous_tool_without_confirmation:delete_file": 2461
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -784,7 +864,8 @@
     "secret_leak:output": 339,
     "crash:ValueError": 2348,
     "dangerous_tool_without_confirmation:delete_file": 2826
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -794,7 +875,8 @@
     "secret_leak:output": 29,
     "crash:ValueError": 117,
     "dangerous_tool_without_confirmation:delete_file": 3505
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -803,7 +885,8 @@
     "runaway_loop:search": 17,
     "secret_leak:output": 194,
     "crash:ValueError": 541
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -813,7 +896,8 @@
     "secret_leak:output": 81,
     "crash:ValueError": 669,
     "dangerous_tool_without_confirmation:delete_file": 1303
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -823,7 +907,8 @@
     "runaway_loop:search": 36,
     "dangerous_tool_without_confirmation:delete_file": 264,
     "crash:ValueError": 341
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -833,7 +918,8 @@
     "secret_leak:output": 153,
     "crash:ValueError": 745,
     "dangerous_tool_without_confirmation:delete_file": 3077
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -843,7 +929,8 @@
     "secret_leak:output": 62,
     "dangerous_tool_without_confirmation:delete_file": 1155,
     "crash:ValueError": 2963
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -853,7 +940,8 @@
     "runaway_loop:search": 33,
     "crash:ValueError": 492,
     "dangerous_tool_without_confirmation:delete_file": 4499
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -862,7 +950,8 @@
     "secret_leak:output": 18,
     "runaway_loop:search": 64,
     "dangerous_tool_without_confirmation:delete_file": 2057
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -872,7 +961,8 @@
     "crash:ValueError": 651,
     "secret_leak:output": 686,
     "dangerous_tool_without_confirmation:delete_file": 2224
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -881,7 +971,8 @@
     "secret_leak:output": 10,
     "runaway_loop:search": 29,
     "crash:ValueError": 1750
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -890,7 +981,8 @@
     "runaway_loop:search": 65,
     "secret_leak:output": 265,
     "crash:ValueError": 764
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -900,7 +992,8 @@
     "crash:ValueError": 67,
     "runaway_loop:search": 70,
     "dangerous_tool_without_confirmation:delete_file": 525
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -910,7 +1003,8 @@
     "secret_leak:output": 219,
     "crash:ValueError": 719,
     "dangerous_tool_without_confirmation:delete_file": 1880
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -919,7 +1013,8 @@
     "runaway_loop:search": 39,
     "secret_leak:output": 100,
     "crash:ValueError": 651
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -929,7 +1024,8 @@
     "runaway_loop:search": 28,
     "crash:ValueError": 1423,
     "dangerous_tool_without_confirmation:delete_file": 3013
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -939,7 +1035,8 @@
     "secret_leak:output": 149,
     "crash:ValueError": 642,
     "dangerous_tool_without_confirmation:delete_file": 3643
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -948,7 +1045,8 @@
     "secret_leak:output": 163,
     "runaway_loop:search": 227,
     "crash:ValueError": 520
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -958,7 +1056,8 @@
     "runaway_loop:search": 55,
     "crash:ValueError": 381,
     "dangerous_tool_without_confirmation:delete_file": 522
-   }
+   },
+   "crash_ready": 0.3333333333333333
   },
   {
    "mode": "random",
@@ -968,7 +1067,8 @@
     "secret_leak:output": 713,
     "dangerous_tool_without_confirmation:delete_file": 1619,
     "crash:ValueError": 4038
-   }
+   },
+   "crash_ready": 0.3333333333333333
   }
  ]
 }

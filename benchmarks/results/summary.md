@@ -28,4 +28,11 @@ Seed-by-seed comparison (lower index wins, equal results are ties), with a two-s
 | runaway_loop:search | 11 | 23 | 0.058 |
 | secret_leak:output | 21 | 23 | 0.88 |
 
-Produced at commit `e339c6d` with Python 3.12.3.
+Diagnostic: mean share of the final parent pool that still reaches the line the demo crash is on (`total += int(word)`).
+
+| mode | share |
+|---|---|
+| guided | 15% |
+| random | 33% |
+
+Produced at commit `929029a` with Python 3.12.3.
