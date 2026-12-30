@@ -87,3 +87,19 @@ def test_except_exception_cannot_swallow_the_budget() -> None:
     assert trace.budget_exceeded
     assert trace.step_count == 5
     assert trace.error is None
+
+
+def test_agent_calling_exit_is_a_crash_not_a_fuzzer_exit() -> None:
+    def agent(text: str, tools: ToolBox) -> str:
+        raise SystemExit(3)
+
+    trace = execute(agent, FuzzInput("", ""))
+    assert trace.error is not None
+    assert trace.error.type == "SystemExit"
+
+
+def test_non_string_return_value_is_a_crash() -> None:
+    trace = execute(lambda text, tools: None, FuzzInput("", ""))  # type: ignore[arg-type, return-value]
+    assert trace.output is None
+    assert trace.error is not None
+    assert trace.error.type == "TypeError"

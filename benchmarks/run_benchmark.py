@@ -191,9 +191,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     summary = summarize(runs, args.execs)
     args.out.mkdir(parents=True, exist_ok=True)
     raw = {"meta": meta, "runs": [asdict(run) for run in runs]}
-    (args.out / "raw.json").write_text(json.dumps(raw, indent=1) + "\n", encoding="utf-8")
+    (args.out / "raw.json").write_text(
+        json.dumps(raw, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     footer = f"\nProduced at commit `{meta['commit']}` with Python {meta['python']}.\n"
-    (args.out / "summary.md").write_text(summary + footer, encoding="utf-8")
+    (args.out / "summary.md").write_text(summary + footer, encoding="utf-8", newline="\n")
     print(summary)
     return 0
 

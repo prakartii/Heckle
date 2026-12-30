@@ -80,3 +80,26 @@ def test_module_entry_point() -> None:
         cwd=Path(__file__).parent.parent,
     )
     assert done.returncode == EXIT_CLEAN, done.stderr
+
+
+@pytest.mark.parametrize(
+    "source", ["def agent(:", "raise RuntimeError('import failed')", "agent = len"]
+)
+def test_unloadable_agent_is_exit_code_two_not_one(
+    source: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    name = f"broken_agent_{abs(hash(source))}"
+    (tmp_path / f"{name}.py").write_text(source)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    assert main(["run", f"{name}:agent"]) == EXIT_ERROR
+
+
+def test_missing_coverage_target_is_an_error() -> None:
+    assert main(["run", FIXED, "--target", "does-not-exist"]) == EXIT_ERROR
+
+
+def test_reports_use_unix_newlines(tmp_path: Path) -> None:
+    out = tmp_path / "report.md"
+    main(["run", VULNERABLE, "--execs", "300", "--out", str(out)])
+    assert b"\r\n" not in out.read_bytes()

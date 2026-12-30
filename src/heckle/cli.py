@@ -34,7 +34,7 @@ def load_agent(spec: str) -> Agent:
         sys.path.insert(0, os.getcwd())
     try:
         agent = getattr(importlib.import_module(module_name), attribute)
-    except (ImportError, AttributeError) as exc:
+    except Exception as exc:  # anything the module does while importing
         raise HarnessError(f"cannot load {spec!r}: {exc}") from exc
     if not callable(agent):
         raise HarnessError(f"{spec!r} is not callable")
@@ -97,6 +97,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _run(args: argparse.Namespace) -> int:
     agent = load_agent(args.agent)
+    for target in args.target or ():
+        if not os.path.exists(target):
+            raise HarnessError(f"coverage target does not exist: {target}")
     result = fuzz(
         agent,
         execs=args.execs,
@@ -116,7 +119,7 @@ def _run(args: argparse.Namespace) -> int:
         outputs.append((args.json_out, to_json(args.agent, result, findings)))
     for path, content in outputs:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        Path(path).write_text(content, encoding="utf-8")
+        Path(path).write_text(content, encoding="utf-8", newline="\n")
 
     print(f"{result.executions} executions, {len(findings)} unique bugs")
     for f in findings:
@@ -129,7 +132,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return _run(args)
-    except (HarnessError, OSError) as exc:
+    # TypeError/ValueError: e.g. an agent with no source file to trace.
+    except (HarnessError, OSError, TypeError, ValueError) as exc:
         print(f"heckle: error: {exc}", file=sys.stderr)
         return EXIT_ERROR
 

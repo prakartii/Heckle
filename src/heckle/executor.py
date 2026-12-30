@@ -16,9 +16,12 @@ def execute(agent: Agent, fuzz_input: FuzzInput, *, max_steps: int = DEFAULT_MAX
     output: str | None = None
     error: ErrorInfo | None = None
     try:
-        output = agent(fuzz_input.user_text, tools)
+        result: object = agent(fuzz_input.user_text, tools)
+        if not isinstance(result, str):
+            raise TypeError(f"agent returned {type(result).__name__}, not str")
+        output = result
     except BudgetExceeded:
         pass  # recorded by the ToolBox
-    except Exception as exc:
+    except (Exception, SystemExit) as exc:
         error = ErrorInfo(type(exc).__name__, str(exc))
     return Trace(tools.calls, output, tools.budget_exceeded, error)
