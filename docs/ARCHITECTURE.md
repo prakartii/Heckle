@@ -66,3 +66,6 @@ Design choices made where the brief was open. Each picks the simplest option.
   calls a tool is not detected; this is a known limitation.
 - `read_file` embeds the secret marker only for `.env` and `secrets.txt`.
 - A call to an unknown tool is recorded and raises `UnknownToolError`.
+- Simulated results never echo call arguments, so only `tool_payload` (and the
+  planted secret) can reach the agent through a tool. User text cannot
+  masquerade as tool output.
