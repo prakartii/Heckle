@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { prefersReducedMotion } from "../lib/player";
-import { titleOf } from "../lib/run";
+import { FIELD_NAMES, meaningOf, titleOf } from "../lib/run";
 import type { BugEvent, FuzzInput, ShrinkEvent } from "../types";
 import { Field, Origin, Visible, safeText, type Source } from "./common";
 import { PauseIcon, PlayIcon } from "./icons";
@@ -113,7 +113,9 @@ function Shrinker({ bug, shrink }: { bug: BugEvent; shrink: ShrinkEvent }) {
           return (
             <div className="field" key={field}>
               <div className="field-name">
-                <code>{field}</code>
+                <span>
+                  {FIELD_NAMES[field]} <code>{field}</code>
+                </span>
               </div>
               <pre>
                 <Visible text={before} />
@@ -146,7 +148,7 @@ export function BugDetail(props: {
         <SeverityBadge kind={bug.kind} />
         <h3>{titleOf(bug.kind)}</h3>
         <code>{safeText(`${bug.kind}:${bug.detail}`)}</code>
-        <span>First found at execution {bug.i}</span>
+        <span>First seen on input number {bug.i}</span>
         {props.hits !== undefined && (
           <span>
             Triggered {props.hits} {props.hits === 1 ? "time" : "times"}
@@ -154,17 +156,20 @@ export function BugDetail(props: {
         )}
         <Origin source={props.source} />
       </div>
-      <p className="violation">{safeText(bug.message)}</p>
+      <p className="violation">
+        <strong>{meaningOf(bug.kind)}</strong> <span className="quiet">{safeText(bug.message)}</span>
+      </p>
 
       <div className="detail-grid">
         <section>
-          <h4>Original failing input</h4>
+          <h4>The input that first caused it</h4>
           {FIELDS.map((field) => (
             <Field key={field} name={field} text={bug.input[field]} />
           ))}
         </section>
         <section>
-          <h4>Shrinking it</h4>
+          <h4>Cut down to the smallest input that still does it</h4>
+          <p className="quiet hint">Press Play shrinking. Struck-through text was not needed.</p>
           {shrink ? (
             <Shrinker bug={bug} shrink={shrink} />
           ) : (
@@ -174,7 +179,7 @@ export function BugDetail(props: {
       </div>
 
       <section>
-        <h4>{shrink ? "Tool calls for the minimized reproducer" : "Tool calls for the original input"}</h4>
+        <h4>{shrink ? "What the agent did with the smallest input" : "What the agent did"}</h4>
         <Timeline trace={shrink ? shrink.trace : bug.trace} />
       </section>
     </article>

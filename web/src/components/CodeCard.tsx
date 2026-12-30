@@ -5,6 +5,7 @@ import type { Run } from "../types";
 import { Panel, type Source } from "./common";
 
 const LOG_LIMIT = 200;
+const KINDS = { coverage: "new code", corpus: "saved", bug: "problem" };
 
 export function CodeCard({ run, state, source }: { run: Run; state: Snapshot; source: Source }) {
   const file = run.meta.sources[0];
@@ -25,7 +26,7 @@ export function CodeCard({ run, state, source }: { run: Run; state: Snapshot; so
       source={source}
       actions={
         <span className="quiet">
-          {lit} of {file.executable.length} function lines reached
+          {lit} of {file.executable.length} function lines run so far
         </span>
       }
     >
@@ -63,7 +64,7 @@ export function CodeCard({ run, state, source }: { run: Run; state: Snapshot; so
         {state.log.slice(-LOG_LIMIT).map((entry, i) => (
           <p key={`${entry.i}-${entry.kind}-${i}`} className={`log-${entry.kind}`}>
             <span className="log-at">{entry.i}</span>
-            <span className="log-kind">{entry.kind}</span>
+            <span className="log-kind">{KINDS[entry.kind]}</span>
             <span>{entry.text}</span>
           </p>
         ))}

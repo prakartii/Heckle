@@ -51,7 +51,7 @@ export function Chart(props: {
   };
 
   const summary = series
-    .map((s, n) => `${s.label}: ${at(s.cursor, steps[n])} coverage features at execution ${s.cursor}`)
+    .map((s, n) => `${s.label}: ${at(s.cursor, steps[n])} parts of the code reached after ${s.cursor} inputs`)
     .join(". ");
 
   return (
@@ -119,7 +119,7 @@ export function Chart(props: {
             </span>
           ))}
           <span className="quiet">
-            {hover !== null ? `at execution ${hover}` : "coverage features, log scale"}
+            {hover !== null ? `at input ${hover}` : "code reached by number of inputs (the scale is stretched at the start)"}
           </span>
         </div>
       )}

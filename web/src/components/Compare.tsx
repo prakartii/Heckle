@@ -41,9 +41,12 @@ export function Compare({ data }: { data: Benchmark }) {
   return (
     <>
       <p className="takeaway">
-        Guided fuzzing does not win overall on this target. It found {modes.guided.bugsMean} bugs
+        Short answer: neither way wins overall on this demo agent.
+      </p>
+      <p className="detail">
+        “Guided” saves inputs that reach new code and builds on them. “Random” does not. Guided found {modes.guided.bugsMean} bugs
         per run against {modes.random.bugsMean} for random, and its median first bug came at
-        execution {firstBug.guided.median} against {firstBug.random.median} (sign test p ={" "}
+        input {firstBug.guided.median} against {firstBug.random.median} (sign test p ={" "}
         {firstBug.p}).
         {wins.map((b) => (
           <span key={b.name}>
@@ -65,17 +68,17 @@ export function Compare({ data }: { data: Benchmark }) {
         <Panel title="Runs that found each bug" source="benchmark">
           <Bars rows={bugs} total={meta.seeds} />
         </Panel>
-        <Panel title="Executions to find each bug" source="benchmark">
+        <Panel title="How soon each bug was found" source="benchmark">
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Benchmark table" data-lenis-prevent>
             <table>
               <thead>
                 <tr>
                   <th scope="col">Measure</th>
-                  <th scope="col">Guided median</th>
-                  <th scope="col">Random median</th>
+                  <th scope="col">Guided, typical input number</th>
+                  <th scope="col">Random, typical input number</th>
                   <th scope="col">Guided wins</th>
                   <th scope="col">Random wins</th>
-                  <th scope="col">p</th>
+                  <th scope="col">p-value</th>
                 </tr>
               </thead>
               <tbody>
@@ -93,7 +96,8 @@ export function Compare({ data }: { data: Benchmark }) {
             </table>
           </div>
           <p className="note">
-            {meta.seeds} seeds per mode, {meta.execs.toLocaleString("en-US")} executions each, at
+            Lower input numbers are better. A p-value under 0.05 suggests the difference is not chance.
+            {" "}{meta.seeds} repeat runs per way, {meta.execs.toLocaleString("en-US")} inputs each, at
             commit <code>{meta.commit}</code> with Python {meta.python}. A run that missed a bug
             counts as above the budget in the median. Wins compare the two modes seed by seed. One
             small target, written by the same author as the fuzzer.

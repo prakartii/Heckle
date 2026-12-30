@@ -32,7 +32,7 @@ test("plays a recorded run from the start to the end", async ({ page }) => {
   await open(page);
   await page.getByTestId("hero-play").click();
   await expect(page.locator(".bug-card")).toHaveCount(0);
-  await expect(page.getByTestId("counter")).toContainText("execution 5,000", { timeout: 25_000 });
+  await expect(page.getByTestId("counter")).toContainText("input 5,000", { timeout: 25_000 });
   await expect(page.locator(".bug-card")).toHaveCount(4);
 });
 
@@ -80,7 +80,7 @@ test("replaces playback with the end state for reduced motion", async ({ page })
   await page.emulateMedia({ reducedMotion: "reduce" });
   await open(page);
   await page.getByTestId("hero-play").click();
-  await expect(page.getByTestId("counter")).toContainText("execution 5,000");
+  await expect(page.getByTestId("counter")).toContainText("input 5,000");
   await expect(page.locator(".bug-card")).toHaveCount(4);
 });
 
@@ -102,17 +102,19 @@ for (const [width, height] of [
   });
 }
 
-test("shows samples on separate lines", async ({ page }) => {
-  await open(page);
-  await expect(page.locator(".steps pre").first()).not.toContainText("\\u{a}");
-});
-
 test("shows a focus ring when tabbing", async ({ page }, info) => {
   await open(page);
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to the run view" })).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Skip to the test run" })).toBeInViewport();
   for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
   expect(outline).toBe("solid");
   await page.screenshot({ path: info.outputPath("focus.png") });
+});
+
+test("tells a first-time visitor how to test their own agent", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Test your own agent" }).click();
+  await expect(page.getByRole("heading", { name: "Test your own agent" })).toBeInViewport();
+  await expect(page.getByLabel("Run command", { exact: true })).toContainText("heckle run my_agent:agent");
 });

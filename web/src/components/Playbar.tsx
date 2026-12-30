@@ -46,7 +46,7 @@ function LiveControls({ agents, maxExecs, live }: { agents: string[]; maxExecs: 
         />
       </label>
       <label className="control inline">
-        Executions
+        Inputs to try
         <input
           type="number"
           min={1}
@@ -119,11 +119,11 @@ export function Playbar(props: {
           value={props.playable ? Math.round(player.position * 1000) : 1000}
           disabled={!props.playable}
           aria-label="Position in the run"
-          aria-valuetext={`execution ${player.cursor} of ${props.execs}`}
+          aria-valuetext={`input ${player.cursor} of ${props.execs}`}
           onChange={(e) => player.seekPosition(Number(e.target.value) / 1000)}
         />
         <span className="counter" data-testid="counter">
-          {live.running && source === "live" ? "running" : `execution ${player.cursor.toLocaleString("en-US")}`} of{" "}
+          {live.running && source === "live" ? "running" : `input ${player.cursor.toLocaleString("en-US")}`} of{" "}
           {props.execs.toLocaleString("en-US")}
         </span>
       </div>

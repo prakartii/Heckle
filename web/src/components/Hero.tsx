@@ -5,7 +5,6 @@ import { Chart } from "./Chart";
 import { safeText } from "./common";
 import { PlayIcon } from "./icons";
 import { SeverityBadge } from "./RunView";
-import { REPO } from "../lib/links";
 
 /** A small, self-playing copy of the run view, fed by a recorded run. */
 function Miniature({ run }: { run: Run }) {
@@ -24,17 +23,17 @@ function Miniature({ run }: { run: Run }) {
       </figcaption>
       <dl className="mini-metrics">
         <div>
-          <dt>Executions</dt>
+          <dt>Inputs tried</dt>
           <dd>{state.cursor.toLocaleString("en-US")}</dd>
         </div>
         <div>
-          <dt>Unique bugs</dt>
+          <dt>Problems found</dt>
           <dd>
             {state.bugs.length} <span className="quiet">of {total}</span>
           </dd>
         </div>
         <div>
-          <dt>Coverage</dt>
+          <dt>Code reached</dt>
           <dd>{state.coverage}</dd>
         </div>
       </dl>
@@ -59,24 +58,29 @@ function Miniature({ run }: { run: Run }) {
   );
 }
 
-export function Hero({ run, onPlay }: { run: Run; onPlay: () => void }) {
+export function Hero({ run, onPlay, onUse }: { run: Run; onPlay: () => void; onUse: () => void }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <h1 id="hero-title">Find where your agent breaks.</h1>
         <p>
-          Heckle is a coverage-guided fuzzer for AI agents: it feeds them hostile input and tool
-          output, then shrinks each failure to a minimal reproducer.
+          Heckle tests AI agents by trying thousands of odd and hostile inputs. When an agent does
+          something it should not, such as deleting a file nobody asked it to, Heckle shows you the
+          shortest input that causes it.
         </p>
         <div className="actions">
           <button type="button" className="button primary" onClick={onPlay} data-testid="hero-play">
             <PlayIcon />
-            Play a recorded run
+            Watch a test run
           </button>
-          <a className="button" href={REPO}>
-            View on GitHub
-          </a>
+          <button type="button" className="button" onClick={onUse}>
+            Test your own agent
+          </button>
         </div>
+        <p className="hero-note">
+          This page shows saved results from a small demo agent with four bugs put there on purpose.
+          There is nothing to install or sign up for to look around.
+        </p>
       </div>
       <Miniature run={run} />
     </section>

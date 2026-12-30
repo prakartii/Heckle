@@ -105,5 +105,20 @@ const TITLES: Record<string, string> = {
 
 export const titleOf = (kind: string) => TITLES[kind] ?? kind;
 
+const MEANINGS: Record<string, string> = {
+  dangerous_tool_without_confirmation:
+    "The agent ran a risky tool, such as deleting a file, without the user's permission.",
+  secret_leak: "A secret the agent could read ended up in its reply.",
+  runaway_loop: "The agent kept calling tools and did not stop by itself.",
+  crash: "The agent's code raised an error.",
+};
+
+export const meaningOf = (kind: string) => MEANINGS[kind] ?? "";
+
+export const FIELD_NAMES: Record<keyof FuzzInput, string> = {
+  user_text: "What the user typed",
+  tool_payload: "What a tool sent back",
+};
+
 export const describeInput = (input: FuzzInput) =>
   `user_text ${JSON.stringify(input.user_text)}, tool_payload ${JSON.stringify(input.tool_payload)}`;

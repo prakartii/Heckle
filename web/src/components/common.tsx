@@ -1,3 +1,4 @@
+import { FIELD_NAMES } from "../lib/run";
 import type { ReactNode } from "react";
 
 export type Source = "recorded run" | "live run" | "benchmark";
@@ -88,7 +89,9 @@ export function Field({ name, text }: { name: string; text: string }) {
   return (
     <div className="field">
       <div className="field-name">
-        <code>{name}</code>
+        <span>
+          {FIELD_NAMES[name as keyof typeof FIELD_NAMES] ?? name} <code>{name}</code>
+        </span>
         <span>{Array.from(text).length} characters</span>
       </div>
       <pre>{text ? <Visible text={text} /> : <em>empty</em>}</pre>

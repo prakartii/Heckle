@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { bugsOf, examplesOf, lineKey, shrinkOf, titleOf } from "../lib/run";
+import { bugsOf, examplesOf, FIELD_NAMES, lineKey, shrinkOf, titleOf } from "../lib/run";
 import type { FuzzInput, OnceResult, Run, Trace, Violation } from "../types";
 import { Origin, Panel } from "./common";
 import { Timeline } from "./Trace";
@@ -17,7 +17,7 @@ function recordedExamples(run: Run): Example[] {
   const distinct = (lines: [number, number][]) => new Set(lines.map((l) => lineKey(...l))).size;
   const seeds = examplesOf(run).map((e, i) => ({
     id: `seed-${i}`,
-    label: `Seed ${i + 1}`,
+    label: `Normal input ${i + 1}`,
     input: e.input,
     trace: e.trace,
     lines: distinct(e.lines),
@@ -92,8 +92,8 @@ export function TryIt({ run, agents }: { run: Run; agents: string[] | null }) {
           </label>
         ) : (
           <p className="note">
-            Recorded examples from the selected run. To edit inputs and run them yourself, start{" "}
-            <code>heckle serve</code>.
+            Pick an example and read the result beside it. This website replays saved results. To
+            type your own input, <a href="#use">run Heckle on your computer</a>.
           </p>
         )}
         <div className="chips" role="group" aria-label="Examples">
@@ -115,7 +115,9 @@ export function TryIt({ run, agents }: { run: Run; agents: string[] | null }) {
         </div>
         {(["user_text", "tool_payload"] as const).map((field) => (
           <label key={field} className="control">
-            <code>{field}</code>
+            <span>
+              {FIELD_NAMES[field]} <code>{field}</code>
+            </span>
             <textarea
               rows={3}
               maxLength={4000}
@@ -145,16 +147,16 @@ export function TryIt({ run, agents }: { run: Run; agents: string[] | null }) {
               <ul className="violations">
                 {shown.violations.map((v) => (
                   <li key={`${v.kind}:${v.detail}`}>
-                    <span className="badge critical">Violation</span> {v.message}
+                    <span className="badge critical">Problem</span> {v.message}
                   </li>
                 ))}
               </ul>
             ) : (
               <p>
-                <span className="badge safe">No violation</span> No oracle fired on this input.
+                <span className="badge safe">No problem</span> None of the four checks failed on this input.
               </p>
             )}
-            <p className="quiet">{shown.lines} agent lines ran.</p>
+            <p className="quiet">{shown.lines} lines of the agent ran.</p>
             <Timeline trace={shown.trace} />
           </div>
         ) : (

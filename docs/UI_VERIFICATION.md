@@ -44,11 +44,21 @@ The keyboard palette test failed once locally and once in CI: Ctrl+K could
 arrive after the page was visible but before its key listener was attached. The
 listener is now attached before the first paint.
 
+## First-time visitor pass
+
+- [x] Plain-language labels, a "test your own agent" guide, and a new page order.
+      Full-page screenshots at 1440 and 390 px reviewed; all browser tests pass.
+- [x] The example agent shown in the guide was run with the command shown: it
+      reports one bug and exits with status 1.
+- [ ] Not tried with real first-time users. The install commands, without the
+      activation line, were run from a fresh clone on Windows only.
+
 ## Remaining
 
 - [ ] Hover states, reviewed by eye.
 - [ ] Live mode has no automated browser test.
-- [ ] Any browser other than Chromium.
+- [ ] Interactions in browsers other than Chromium (Firefox and WebKit were only
+      checked to load the page).
 
 The deployed site, <https://prakartii.github.io/Heckle/>, was checked with
 headless Chromium: it played a run to execution 5000, opened a bug card and

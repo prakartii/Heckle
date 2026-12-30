@@ -11,6 +11,7 @@ import { Palette, type Command } from "./components/Palette";
 import { Playbar, type Origin } from "./components/Playbar";
 import { RunView } from "./components/RunView";
 import { TryIt } from "./components/TryIt";
+import { UseIt } from "./components/UseIt";
 import { loadRecorded, serverInfo, type Recorded, type ServerInfo } from "./lib/data";
 import { REPO } from "./lib/links";
 import { useLive } from "./lib/live";
@@ -21,12 +22,13 @@ import { useTheme } from "./lib/theme";
 import type { Mode, Run } from "./types";
 
 const SECTIONS = [
-  { id: "code", label: "Code" },
-  { id: "run", label: "Run" },
-  { id: "bug", label: "Bug" },
-  { id: "compare", label: "Compare" },
-  { id: "try", label: "Try it" },
   { id: "how", label: "How it works" },
+  { id: "run", label: "Watch a run" },
+  { id: "code", label: "Code" },
+  { id: "bug", label: "One problem" },
+  { id: "try", label: "Examples" },
+  { id: "compare", label: "Results" },
+  { id: "use", label: "Use it" },
 ];
 const BADGE = `${REPO}/actions/workflows/ci.yml/badge.svg?branch=main`;
 
@@ -96,7 +98,7 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
 
   const playRecorded = () => {
     if (source !== "recorded") pickRun(runId);
-    goTo("code");
+    goTo("run");
     player.play();
   };
 
@@ -134,7 +136,7 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
   return (
     <>
       <a className="skip" href="#run">
-        Skip to the run view
+        Skip to the test run
       </a>
       <header className="site-header">
         <div className="wrap">
@@ -143,7 +145,7 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
             <span>heckle</span>
           </a>
           <nav aria-label="Sections">
-            {SECTIONS.filter((s) => s.id !== "bug").map((s) => (
+            {SECTIONS.filter((s) => s.id !== "bug" && s.id !== "code").map((s) => (
               <a key={s.id} href={`#${s.id}`}>
                 {s.label}
               </a>
@@ -172,11 +174,26 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
 
       <main id="top">
         <div className="wrap">
-          <Hero run={data.runs[data.index[0].id]} onPlay={playRecorded} />
+          <Hero run={data.runs[data.index[0].id]} onPlay={playRecorded} onUse={() => goTo("use")} />
+        </div>
+
+        <div className="wrap">
+          <section id="how" aria-labelledby="how-title">
+            <div className="section-head reveal">
+              <h2 id="how-title">How it works</h2>
+              <p>Five steps, repeated thousands of times.</p>
+            </div>
+            <HowItWorks />
+          </section>
         </div>
 
         <div className="workbench">
           <div className="wrap">
+            <p className="workbench-intro">
+              Choose a run, then press Play or drag the slider. “Guided” learns from the code each
+              input reaches, “random” does not, and the fixed agent is the same agent with its bugs
+              repaired.
+            </p>
             <Playbar
               source={source}
               onSource={setSource}
@@ -189,17 +206,10 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
               execs={run.meta.execs}
               playable={!running}
             />
-            <section id="code" aria-labelledby="code-title">
-              <div className="section-head reveal">
-                <h2 id="code-title">Watch the agent’s code light up</h2>
-                <p>Each line turns on at the execution that first reached it. Events stream below.</p>
-              </div>
-              <CodeCard run={run} state={state} source={origin} />
-            </section>
             <section id="run" aria-labelledby="run-title">
               <div className="section-head reveal">
-                <h2 id="run-title">The run</h2>
-                <p>Coverage growth, and each distinct failure at the execution that found it.</p>
+                <h2 id="run-title">Watch a run</h2>
+                <p>Press Play. Problems appear as the run finds them. Select one to see what caused it.</p>
               </div>
               <RunView
                 series={series}
@@ -211,10 +221,17 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
                 onSelect={selectBug}
               />
             </section>
+            <section id="code" aria-labelledby="code-title">
+              <div className="section-head reveal">
+                <h2 id="code-title">The code being tested</h2>
+                <p>A line turns green the first time any input makes it run. The log underneath lists what happened.</p>
+              </div>
+              <CodeCard run={run} state={state} source={origin} />
+            </section>
             <section id="bug" aria-labelledby="bug-title">
               <div className="section-head reveal">
-                <h2 id="bug-title">One failure, shrunk</h2>
-                <p>What first broke, and the smallest input that still breaks it the same way.</p>
+                <h2 id="bug-title">Why it happened</h2>
+                <p>The problem you selected above, in plain terms, with the shortest input that causes it.</p>
               </div>
               {bug ? (
                 <BugDetail
@@ -227,8 +244,8 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
               ) : (
                 <p className="empty panel">
                   {state.cursor >= run.meta.execs && !running
-                    ? "This run found no bugs, so there is nothing to shrink."
-                    : "No bug has been found at this point in the run."}
+                    ? "This run found no problems, so there is nothing to shrink."
+                    : "No problem has been found at this point in the run."}
                 </p>
               )}
             </section>
@@ -236,26 +253,26 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
         </div>
 
         <div className="wrap">
-          <section id="compare" aria-labelledby="compare-title">
-            <div className="section-head reveal">
-              <h2 id="compare-title">Guided against random</h2>
-              <p>The same mutators with and without coverage feedback, over many seeds.</p>
-            </div>
-            <Compare data={data.benchmark} />
-          </section>
           <section id="try" aria-labelledby="try-title">
             <div className="section-head reveal">
-              <h2 id="try-title">Try one input</h2>
-              <p>An input is two strings: what the user says, and what the tools send back.</p>
+              <h2 id="try-title">What one input does</h2>
+              <p>Each test has two parts: what the user types, and what a tool sends back. An attacker can hide instructions in the second.</p>
             </div>
             <TryIt key={`${runId}-${agents?.length ?? 0}`} run={data.runs[runId]} agents={agents} />
           </section>
-          <section id="how" aria-labelledby="how-title">
+          <section id="compare" aria-labelledby="compare-title">
             <div className="section-head reveal">
-              <h2 id="how-title">How it works</h2>
-              <p>Five steps, shown with values from the recorded runs.</p>
+              <h2 id="compare-title">Does learning from the code help?</h2>
+              <p>We repeated the test many times with and without it. This part is for the curious.</p>
             </div>
-            <HowItWorks run={data.runs[data.index[0].id]} />
+            <Compare data={data.benchmark} />
+          </section>
+          <section id="use" aria-labelledby="use-title">
+            <div className="section-head reveal">
+              <h2 id="use-title">Test your own agent</h2>
+              <p>Three steps, all on your computer. Heckle works with agents written in Python.</p>
+            </div>
+            <UseIt />
           </section>
         </div>
       </main>
@@ -295,8 +312,7 @@ export function App() {
   if (error)
     return (
       <p className="boot error" role="alert">
-        The recorded runs could not be loaded ({error}). Run{" "}
-        <code>python scripts/build_demo_data.py</code> and reload.
+        The saved test runs did not load. Reload the page to try again. ({error})
       </p>
     );
   if (!loaded)
