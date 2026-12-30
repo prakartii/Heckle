@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
 from random import Random
 from typing import Literal
@@ -31,6 +31,24 @@ class Bug:
     @property
     def signature(self) -> Signature:
         return self.violation.signature
+
+
+@dataclass(frozen=True)
+class Execution:
+    """What one execution did, as reported to an observer."""
+
+    index: int
+    fuzz_input: FuzzInput
+    trace: Trace
+    new_features: frozenset[Feature]
+    coverage: int
+    kept: bool
+    corpus_size: int
+    new_bugs: tuple[Bug, ...]
+    bug_count: int
+
+
+Observer = Callable[[Execution], None]
 
 
 @dataclass(frozen=True)
@@ -67,11 +85,15 @@ def fuzz(
     dictionary: Sequence[str] = DEFAULT_DICTIONARY,
     targets: Iterable[str] | None = None,
     max_steps: int = DEFAULT_MAX_STEPS,
+    observer: Observer | None = None,
 ) -> FuzzResult:
     """Fuzz ``agent`` for ``execs`` executions.
 
     In ``random`` mode every parent is a seed. In ``guided`` mode inputs that
     add coverage join the corpus and can be mutated further.
+
+    ``observer`` is told about every execution. It cannot influence the run,
+    but an exception it raises stops it.
     """
     if mode not in ("random", "guided"):
         raise ValueError(f"unknown mode: {mode!r}")
@@ -88,14 +110,31 @@ def fuzz(
             pool = corpus.entries if mode == "guided" else initial
             candidate = mutate(rng.choice(pool), rng, rng.choice(pool), dictionary)
         trace, features = run_once(agent, candidate, tracer, max_steps)
+        new_features = frozenset(corpus.unseen(features)) if observer else frozenset()
+        size_before = len(corpus)
         if corpus.observe(features) and mode == "guided":
             corpus.add(candidate)
+        known_before = len(bugs)
         for violation in check(candidate, trace):
             known = bugs.get(violation.signature)
             bugs[violation.signature] = (
                 replace(known, hits=known.hits + 1)
                 if known
                 else Bug(violation, index, candidate, trace)
+            )
+        if observer:
+            observer(
+                Execution(
+                    index,
+                    candidate,
+                    trace,
+                    new_features,
+                    corpus.feature_count,
+                    len(corpus) > size_before,
+                    len(corpus),
+                    tuple(bugs.values())[known_before:],
+                    len(bugs),
+                )
             )
 
     return FuzzResult(

@@ -46,9 +46,21 @@ def reproduces(agent: Agent, fuzz_input: FuzzInput, signature: Signature, max_st
     return any(v.signature == signature for v in check(fuzz_input, trace))
 
 
-def _shrink_text(text: str, fails: Callable[[str], bool]) -> str:
-    text = " ".join(ddmin(text.split(" "), lambda words: fails(" ".join(words))))
-    return "".join(ddmin(list(text), lambda chars: fails("".join(chars))))
+#: Called with (field, unit, text) each time a smaller ``text`` still fails.
+StepObserver = Callable[[str, str, str], None]
+
+
+def _shrink_text(
+    text: str, fails: Callable[[str], bool], accepted: Callable[[str, str], None]
+) -> str:
+    def check_unit(unit: str, candidate: str) -> bool:
+        failed = fails(candidate)
+        if failed:
+            accepted(unit, candidate)
+        return failed
+
+    text = " ".join(ddmin(text.split(" "), lambda words: check_unit("word", " ".join(words))))
+    return "".join(ddmin(list(text), lambda chars: check_unit("char", "".join(chars))))
 
 
 def shrink(
@@ -57,6 +69,7 @@ def shrink(
     signature: Signature,
     *,
     max_steps: int = DEFAULT_MAX_STEPS,
+    on_step: StepObserver | None = None,
 ) -> FuzzInput:
     """Minimize both fields of ``fuzz_input`` while ``signature`` still occurs."""
     if not reproduces(agent, fuzz_input, signature, max_steps):
@@ -70,6 +83,14 @@ def shrink(
                 candidate = replace(base, **{field: text})
                 return reproduces(agent, candidate, signature, max_steps)
 
-            current = replace(current, **{field: _shrink_text(getattr(current, field), fails)})
+            seen = [getattr(current, field)]
+
+            def accepted(unit: str, text: str, field: str = field, seen: list[str] = seen) -> None:
+                if on_step and text != seen[-1]:
+                    seen.append(text)
+                    on_step(field, unit, text)
+
+            shrunk = _shrink_text(seen[0], fails, accepted)
+            current = replace(current, **{field: shrunk})
         if current == previous:
             return current

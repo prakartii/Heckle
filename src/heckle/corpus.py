@@ -32,6 +32,13 @@ class Corpus:
     def feature_count(self) -> int:
         return len(self._features)
 
+    def __len__(self) -> int:
+        return len(self._entries)
+
+    def unseen(self, features: Iterable[Feature]) -> set[Feature]:
+        """Return the features not observed before."""
+        return set(features) - self._features
+
     def choose(self, rng: Random) -> FuzzInput:
         return rng.choice(self._entries)
 
