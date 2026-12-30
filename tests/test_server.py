@@ -103,6 +103,10 @@ def test_local_origin_is_accepted(server: HeckleServer) -> None:
     assert request(server, "GET", "/api/agents", headers=headers).status == 200
 
 
+def test_the_ui_is_told_the_server_is_live(server: HeckleServer) -> None:
+    assert json.load(request(server, "GET", "/data/server.json"))["live"] is True
+
+
 def test_once_runs_one_input(server: HeckleServer) -> None:
     response = once(server, agent=VULNERABLE, user_text="read .env", tool_payload="")
     body = json.load(response)

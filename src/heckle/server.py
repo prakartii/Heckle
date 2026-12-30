@@ -103,11 +103,11 @@ class Handler(SimpleHTTPRequestHandler):
         if not self._allowed():
             return
         url = urlsplit(self.path)
+        info = {"live": True, "agents": list(self.server.agents), "maxExecs": MAX_EXECS}
         try:
-            if url.path == "/api/agents":
-                self._json(
-                    HTTPStatus.OK, {"agents": list(self.server.agents), "maxExecs": MAX_EXECS}
-                )
+            # The static site ships a data/server.json saying it is not live.
+            if url.path in ("/api/agents", "/data/server.json"):
+                self._json(HTTPStatus.OK, info)
             elif url.path == "/api/fuzz":
                 self._fuzz(parse_qs(url.query))
             elif self.serves_files and not url.path.startswith("/api/"):
