@@ -69,3 +69,9 @@ Design choices made where the brief was open. Each picks the simplest option.
 - Simulated results never echo call arguments, so only `tool_payload` (and the
   planted secret) can reach the agent through a tool. User text cannot
   masquerade as tool output.
+- Both modes apply the same mutation stacking and use the same seeds; the only
+  difference is whether inputs that add coverage can become parents.
+- Coverage is collected in both modes (so it can be reported), but `random`
+  mode never acts on it.
+- The seeds are executed first and count toward the execution budget.
+- Tool edges include one from a `<start>` marker to the first tool.
