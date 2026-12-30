@@ -96,3 +96,20 @@ tests use a scripted transport, so they need no model.
   reproducer to tell that apart from prompt injection.
 - Coverage is collected from the adapter's own file, so feedback comes mostly
   from tool-transition edges.
+
+## Further decisions
+
+- The shrinker uses the complement-only form of ddmin: it tries removing chunks,
+  never keeping one chunk alone. The result is still 1-minimal (no single word or
+  character can be removed) and the code is shorter.
+- An agent that returns a non-string or raises `SystemExit` counts as a crash.
+- Parent selection is uniform. The benchmark shows the cost of this on the demo
+  crash; a power schedule is on the roadmap.
+
+## Benchmarks
+
+`benchmarks/run_benchmark.py` compares the two modes and
+`benchmarks/verify_fixes.py` checks the fixed agent. Results are committed under
+`benchmarks/results/`. A test keeps the README's tables equal to the results file.
+Results depend on the Python version in principle, since line events feed
+coverage; the committed ones record the version used.

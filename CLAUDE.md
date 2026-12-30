@@ -48,7 +48,8 @@ pip install -e ".[dev]"           # install
 pytest                            # test
 ruff check . && ruff format --check .   # lint
 mypy                              # type-check
-python benchmarks/run_benchmark.py      # benchmark (added in phase 8)
+python benchmarks/run_benchmark.py      # guided vs random
+python benchmarks/verify_fixes.py       # replay and refuzz the fixed agent
 ```
 
 ## Coding conventions
@@ -77,6 +78,11 @@ run in this repo. Never invent or estimate metrics. If something is not measured
 yet, say so.
 
 ## Current phase / next steps
-- Done: phases 1 to 7 (core types, oracles, coverage, mutators and corpus, fuzz
-  loop, shrinker, CLI and reports) and the optional Ollama adapter.
-- Next: phase 8 (benchmark), then phase 9 (polish).
+- Done: all nine phases and the optional Ollama adapter.
+- Measured results: `benchmarks/results/`. Guided mode wins on the multi-step
+  injection bug and loses on the demo crash; overall the modes are about even.
+- Next ideas: a power schedule (measure it with the benchmark), a real-model
+  study with the Ollama adapter, MCP tool-call fuzzing, stateful multi-turn
+  fuzzing, an exfiltration oracle, a timeout for hangs.
+- When code that affects fuzzing changes, rerun both benchmark scripts and update
+  the README from their output.
