@@ -75,3 +75,9 @@ Design choices made where the brief was open. Each picks the simplest option.
   mode never acts on it.
 - The seeds are executed first and count toward the execution budget.
 - Tool edges include one from a `<start>` marker to the first tool.
+- Exit status: 0 no bugs, 1 bugs found, 2 usage or setup error.
+- Reports contain no timestamps or durations, so equal runs give equal reports.
+- Markdown reports print inputs with `ascii()` so invisible and lookalike
+  characters show.
+- `HarnessError` (bad agent spec, unreachable model server) derives from
+  `BaseException`, so it is never recorded as an agent crash.

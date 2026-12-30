@@ -39,3 +39,6 @@ python_version = "3.11"
 strict = true
 files = ["src", "tests", "examples"]
 mypy_path = "src"
+
+[project.scripts]
+heckle = "heckle.cli:main"
