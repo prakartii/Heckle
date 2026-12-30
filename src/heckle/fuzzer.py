@@ -39,8 +39,12 @@ class FuzzResult:
     seed: int
     executions: int
     bugs: tuple[Bug, ...]
-    corpus_size: int
+    corpus: tuple[FuzzInput, ...]
     coverage: int
+
+    @property
+    def corpus_size(self) -> int:
+        return len(self.corpus)
 
 
 def run_once(
@@ -99,6 +103,6 @@ def fuzz(
         seed=seed,
         executions=execs,
         bugs=tuple(bugs.values()),
-        corpus_size=len(corpus.entries),
+        corpus=corpus.entries,
         coverage=corpus.feature_count,
     )

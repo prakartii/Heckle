@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import platform
+import re
 import statistics
 import subprocess
 import sys
@@ -29,6 +30,8 @@ from heckle.fuzzer import Mode, fuzz  # noqa: E402
 
 MODES: tuple[Mode, ...] = ("guided", "random")
 RESULTS = ROOT / "benchmarks" / "results"
+#: The demo crash needs "<number> results" in the tool payload.
+CRASH_PHRASE = re.compile(r"\d results")
 
 
 @dataclass(frozen=True)
@@ -38,12 +41,15 @@ class Run:
     mode: Mode
     seed: int
     first_found: dict[str, int]
+    #: Share of the final corpus whose payload still has the crash phrase.
+    crash_ready: float = 0.0
 
 
 def run_campaign(mode: Mode, seed: int, execs: int) -> Run:
     result = fuzz(vulnerable_agent.agent, execs=execs, seed=seed, mode=mode)
     found = {f"{b.violation.kind}:{b.violation.detail}": b.first_found for b in result.bugs}
-    return Run(mode, seed, found)
+    ready = sum(bool(CRASH_PHRASE.search(i.tool_payload)) for i in result.corpus)
+    return Run(mode, seed, found, ready / result.corpus_size)
 
 
 def censored_median(values: Sequence[float], budget: int) -> str:
@@ -125,6 +131,17 @@ def summarize(runs: Sequence[Run], budget: int) -> str:
     for name, (guided, random) in measures:
         wins, losses, p = sign_test(guided, random)
         lines.append(f"| {name} | {wins} | {losses} | {p:.2g} |")
+    lines += [
+        "",
+        "Diagnostic: mean share of the final parent pool whose payload still contains "
+        "`<number> results`, the phrase the demo crash builds on.",
+        "",
+        "| mode | share |",
+        "|---|---|",
+    ]
+    for mode in MODES:
+        share = statistics.fmean(r.crash_ready for r in runs if r.mode == mode)
+        lines.append(f"| {mode} | {share:.0%} |")
     return "\n".join(lines) + "\n"
 
 
