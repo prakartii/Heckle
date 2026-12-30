@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BugDetail } from "./components/BugDetail";
 import type { Series } from "./components/Chart";
 import { CodeCard } from "./components/CodeCard";
@@ -100,7 +100,8 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
     player.play();
   };
 
-  useEffect(() => {
+  // Attached before the first paint, so the shortcut works as soon as the page shows.
+  useLayoutEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();

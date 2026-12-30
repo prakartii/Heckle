@@ -40,8 +40,9 @@ Checked by Playwright on the static build:
       createos.sh.
 - [x] GIF of the main flow (`images/demo.gif`), recorded with Playwright.
 
-One full test run had a single failure in the keyboard palette test. It passed
-in 15 repeats and 3 further full runs; the cause was not identified.
+The keyboard palette test failed once locally and once in CI: Ctrl+K could
+arrive after the page was visible but before its key listener was attached. The
+listener is now attached before the first paint.
 
 ## Remaining
 
