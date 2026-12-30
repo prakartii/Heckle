@@ -149,7 +149,7 @@ function Demo({ data, server }: { data: Recorded; server: ServerInfo }) {
             ))}
           </nav>
           <div className="header-actions">
-            <button type="button" className="button small ghost" onClick={() => setPalette(true)} aria-label="Open command palette">
+            <button type="button" className="button small ghost" onClick={() => setPalette(true)} aria-label="Ctrl K, open command palette">
               <SearchIcon />
               <kbd>Ctrl K</kbd>
             </button>

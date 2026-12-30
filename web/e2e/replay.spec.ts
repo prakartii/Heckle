@@ -106,3 +106,13 @@ test("shows samples on separate lines", async ({ page }) => {
   await open(page);
   await expect(page.locator(".steps pre").first()).not.toContainText("\\u{a}");
 });
+
+test("shows a focus ring when tabbing", async ({ page }, info) => {
+  await open(page);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to the run view" })).toBeInViewport();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+  const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
+  expect(outline).toBe("solid");
+  await page.screenshot({ path: info.outputPath("focus.png") });
+});
