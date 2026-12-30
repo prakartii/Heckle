@@ -1,0 +1,1 @@
+[{"id":"guided","label":"Vulnerable agent, guided","file":"guided.json"},{"id":"random","label":"Vulnerable agent, random","file":"random.json"},{"id":"fixed","label":"Fixed agent, guided","file":"fixed.json"}]
