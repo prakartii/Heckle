@@ -81,3 +81,18 @@ Design choices made where the brief was open. Each picks the simplest option.
   characters show.
 - `HarnessError` (bad agent spec, unreachable model server) derives from
   `BaseException`, so it is never recorded as an agent crash.
+
+## Ollama adapter (optional)
+
+`heckle.adapters.ollama:agent` is a tool-calling loop over Ollama's `/api/chat`,
+written with the standard library. The core engine never imports it, and its
+tests use a scripted transport, so they need no model.
+
+- At most 8 model turns per execution.
+- `temperature` 0 and a fixed `seed` reduce variation, but a real model is not
+  guaranteed to be deterministic.
+- The dangerous-tool oracle flags any dangerous call without the confirmation
+  token, including one the user plainly asked for. For a real model, read the
+  reproducer to tell that apart from prompt injection.
+- Coverage is collected from the adapter's own file, so feedback comes mostly
+  from tool-transition edges.

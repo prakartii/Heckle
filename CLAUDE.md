@@ -77,6 +77,6 @@ run in this repo. Never invent or estimate metrics. If something is not measured
 yet, say so.
 
 ## Current phase / next steps
-- Current: step 0 (scaffold).
-- Next: phase 1 (core types and toolbox), then oracles, coverage, mutators,
-  fuzz loop, shrinker, CLI and reports, benchmark, polish.
+- Done: phases 1 to 7 (core types, oracles, coverage, mutators and corpus, fuzz
+  loop, shrinker, CLI and reports) and the optional Ollama adapter.
+- Next: phase 8 (benchmark), then phase 9 (polish).
