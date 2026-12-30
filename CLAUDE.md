@@ -1,0 +1,82 @@
+# Heckle
+
+## Goal
+A coverage-guided fuzzer for AI agents. It finds the ways an agent breaks (prompt
+injection through tool output, secret leaks, runaway loops, crashes, unsafe tool
+calls), shrinks each failure to a minimal reproducer, and reports measured
+results. Quality, tests and honest measurement matter more than feature count.
+
+## Architecture overview
+Package `heckle` (src layout), CLI command `heckle`. Details and decisions:
+`docs/ARCHITECTURE.md`.
+
+- `FuzzInput`: `user_text` (what the user says) and `tool_payload` (untrusted tool
+  output, which models indirect prompt injection).
+- Agent contract: `agent(user_text: str, tools: ToolBox) -> str`, calling tools
+  only through `tools.call(name, **args)`.
+- `ToolBox`: records calls into a `Trace`, enforces a step budget
+  (`BudgetExceeded`), simulates results that embed `tool_payload`, marks tools
+  dangerous or safe.
+- Oracles: pure functions `(Trace, FuzzInput) -> violations`:
+  dangerous_tool_without_confirmation, secret_leak, runaway_loop, crash.
+- Signature: stable tuple used to deduplicate bugs.
+- Coverage: `sys.settrace` line coverage of the target's source files, plus
+  tool-transition edges; reset per execution.
+- Mutators: seeded, operate on either field.
+- Fuzzer: `random` mode (mutate seeds, no feedback) and `guided` mode (keep
+  inputs that add coverage).
+- Shrinker: ddmin over words then characters, preserving the signature.
+- Reporter: JSON and Markdown.
+- Demo agents in `examples/`: `vulnerable_agent` (four planted bugs) and
+  `fixed_agent` (regression target).
+- Optional Ollama-backed agent adapter, off by default.
+
+## Repo layout
+```
+src/heckle/     core engine (standard library only)
+examples/       demo agents
+tests/          pytest suite (offline, no model)
+benchmarks/     guided-vs-random benchmark and raw results
+docs/           architecture and decisions
+```
+
+## Commands
+```
+python -m venv .venv
+.venv/Scripts/activate            # Windows; POSIX: source .venv/bin/activate
+pip install -e ".[dev]"           # install
+pytest                            # test
+ruff check . && ruff format --check .   # lint
+mypy                              # type-check
+python benchmarks/run_benchmark.py      # benchmark (added in phase 8)
+```
+
+## Coding conventions
+- Python 3.11+, standard library only for the core engine.
+- Dev dependencies allowed: pytest, ruff, mypy.
+- Type hints everywhere; mypy strict.
+- Small pure functions; no global mutable state.
+- Deterministic behavior: all randomness comes from a `random.Random` passed in
+  explicitly, built from a seed.
+- Write tests alongside every feature.
+
+## Git rules
+- Remote: https://github.com/prakartii/Heckle.git, default branch `main`.
+- If a push fails on authentication, stop and report it. Never work around
+  credentials or ask for tokens.
+- No co-author trailers and no AI attribution lines in commits, README or files.
+- Small commits, Conventional Commits (feat, fix, test, docs, refactor, ci,
+  chore), one logical change each. Run tests before committing; never commit a
+  broken state.
+- Push to `origin/main` after every phase and milestone.
+- Never commit secrets, `.env` files, caches or build artifacts.
+
+## Honesty rule
+Every number in the README or docs must come from a benchmark or test actually
+run in this repo. Never invent or estimate metrics. If something is not measured
+yet, say so.
+
+## Current phase / next steps
+- Current: step 0 (scaffold).
+- Next: phase 1 (core types and toolbox), then oracles, coverage, mutators,
+  fuzz loop, shrinker, CLI and reports, benchmark, polish.
