@@ -13,6 +13,8 @@ It looks for:
 | runaway loop | the step budget ran out, or one call repeated too often |
 | crash | an exception escaped the agent |
 
+**[Open the live demo](https://prakartii.github.io/Heckle/)** (recorded runs).
+
 ![The Heckle demo playing a recorded run, then shrinking one failure](docs/images/demo.gif)
 
 Everything runs locally and offline. The core uses only the Python standard

@@ -49,4 +49,7 @@ listener is now attached before the first paint.
 - [ ] Hover states, reviewed by eye.
 - [ ] Live mode has no automated browser test.
 - [ ] Any browser other than Chromium.
-- [ ] Deployed GitHub Pages site.
+
+The deployed site, <https://prakartii.github.io/Heckle/>, was checked with
+headless Chromium: it played a run to execution 5000, opened a bug card and
+toggled the theme, with no console errors or failed requests.
