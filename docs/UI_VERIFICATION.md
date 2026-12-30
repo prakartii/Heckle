@@ -31,10 +31,21 @@ Checked by Playwright on the static build:
 - [x] No console errors, warnings or failed requests in any test. The CI badge is
       stubbed in tests, so its real loading is not covered there.
 
+## Phase 9: polish, accessibility, deployment
+
+- [x] axe-core finds no violations on the replay page in light or dark theme
+      (contrast included). It does not check every state, such as hover.
+- [x] Tabbing shows the skip link and a solid focus ring.
+- [x] First screen at 1440 px compared side by side with stripe.com and
+      createos.sh.
+- [x] GIF of the main flow (`images/demo.gif`), recorded with Playwright.
+
+One full test run had a single failure in the keyboard palette test. It passed
+in 15 repeats and 3 further full runs; the cause was not identified.
+
 ## Remaining
 
-- [ ] Hover states and focus rings, reviewed by eye.
-- [ ] Contrast measurement in both themes.
-- [ ] Side-by-side polish comparison with the sites in `DESIGN_ANALYSIS.md`.
-- [ ] GIF of the main flow.
+- [ ] Hover states, reviewed by eye.
+- [ ] Live mode has no automated browser test.
+- [ ] Any browser other than Chromium.
 - [ ] Deployed GitHub Pages site.

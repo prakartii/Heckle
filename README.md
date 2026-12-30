@@ -13,6 +13,8 @@ It looks for:
 | runaway loop | the step budget ran out, or one call repeated too often |
 | crash | an exception escaped the agent |
 
+![The Heckle demo playing a recorded run, then shrinking one failure](docs/images/demo.gif)
+
 Everything runs locally and offline. The core uses only the Python standard
 library, and no model is needed to use or test it.
 
@@ -87,6 +89,33 @@ change the target. This is a smoke test, not an evaluation: one 25-execution run
 on the development machine took about four minutes and flagged `send_email` and
 `delete_file` calls. In both, the user text itself named the tool, so they show
 the model acting without the confirmation token, not prompt injection.
+
+## Demo
+
+The web UI shows real Heckle output. It has two modes.
+
+**Replay** plays recorded runs stored as JSON in `web/public/runs/`, so it works
+on static hosting. **Live** streams a new run from your machine:
+
+```
+cd web && npm ci && npm run build && cd ..   # once; needs Node
+heckle serve                                  # http://127.0.0.1:8765
+```
+
+`heckle serve` listens on the loopback address only and offers the two demo
+agents. `--agent MODULE:CALLABLE` (repeatable) offers yours instead, and
+`--port` changes the port. Fuzzing an agent runs its code, so offer only agents
+you trust.
+
+To write the event log of one run without the UI:
+
+```
+heckle record examples.vulnerable_agent:agent --execs 5000 --seed 1 --out run.json
+```
+
+`python scripts/build_demo_data.py` regenerates the recorded runs and the
+benchmark data the UI reads. The data format is described in
+[docs/UI.md](docs/UI.md).
 
 ## Architecture
 
@@ -221,6 +250,7 @@ no others.
 pytest
 ruff check . && ruff format --check .
 mypy
+cd web && npm ci && npm run build && npx playwright install chromium && npm test
 ```
 
 ## License

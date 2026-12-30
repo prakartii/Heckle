@@ -92,6 +92,9 @@ script, hook or installer was run except that search script.
 | React Bits | MIT with Commons Clause: may not be redistributed as components. Distributed as source to copy, not as an npm package. (The npm package named `react-bits` is an unrelated project.) | **no** |
 | Vanta (npm `vanta`) | MIT; last published 2022 and built against an old Three.js | **no** |
 | Three.js | MIT | **no** (see below) |
+| Playwright, TypeScript (development only) | Apache-2.0 | yes |
+| `@axe-core/playwright` (development only) | MPL-2.0 | yes, unmodified, tests only |
+| `@types/node` (development only) | MIT | yes |
 
 GSAP's license is the one restriction to remember if this code is reused.
 

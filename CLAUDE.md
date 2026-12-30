@@ -30,12 +30,18 @@ Package `heckle` (src layout), CLI command `heckle`. Details and decisions:
 - Demo agents in `examples/`: `vulnerable_agent` (four planted bugs) and
   `fixed_agent` (regression target).
 - Optional Ollama-backed agent adapter, off by default.
+- `record.py` writes the event log the web UI reads (contract: `docs/UI.md`);
+  `server.py` streams it live over Server-Sent Events, loopback only.
+- `web/`: the demo UI (Vite, React, TypeScript). It shows only recorded or live
+  Heckle output and labels which.
 
 ## Repo layout
 ```
 src/heckle/     core engine (standard library only)
 examples/       demo agents
 tests/          pytest suite (offline, no model)
+web/            demo UI; public/runs/ holds recorded runs, e2e/ browser tests
+scripts/        build_demo_data.py
 benchmarks/     guided-vs-random benchmark and raw results
 docs/           architecture and decisions
 ```
@@ -50,6 +56,10 @@ ruff check . && ruff format --check .   # lint
 mypy                              # type-check
 python benchmarks/run_benchmark.py      # guided vs random
 python benchmarks/verify_fixes.py       # replay and refuzz the fixed agent
+python scripts/build_demo_data.py       # regenerate the UI's recorded data
+heckle serve                            # UI with live mode (build web/ first)
+cd web && npm ci && npm run build       # type-check and build the UI
+cd web && npm test                      # browser tests (needs a build)
 ```
 
 ## Coding conventions
@@ -78,7 +88,8 @@ run in this repo. Never invent or estimate metrics. If something is not measured
 yet, say so.
 
 ## Current phase / next steps
-- Done: all nine phases and the optional Ollama adapter.
+- Done: all nine phases, the optional Ollama adapter and the demo UI.
+  Open UI checks: `docs/UI_VERIFICATION.md`.
 - Measured results: `benchmarks/results/`. Guided mode wins on the multi-step
   injection bug and loses on the demo crash; overall the modes are about even.
 - Next ideas: a power schedule (measure it with the benchmark), a real-model
